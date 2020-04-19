@@ -1,6 +1,8 @@
 # **Welcome to the Octopus_Energy-indigo-plugin wiki!**
 
-The plugin is extremely simple. The plugin configuration is
+The plugin is extremely simple. 
+
+## The plugin configuration is
 
 ![Plugin Config DIalog](https://user-images.githubusercontent.com/12731595/79686142-0875bc80-8236-11ea-8e39-e0aeeb0bb0aa.png)
 
@@ -8,11 +10,11 @@ And all you need to supply is your Postcode, with or without spaces.  The Postco
 
 At present the checkbox for the API Key does work, and will ask for your Octopus account email and API key which can be found on the Account Page when you create an Octopus Energy Account.  The plugin at present does not do anything with it, it is for future use when I am able to switch.
 
-Creating an Octopus Energy Device
+## Creating an Octopus Energy Device
 
 At present you need to manually create a device (ALPHA releases), this will be updated as only a single device should ever be required (you would need a big house to be in two different post codes and supply areas), and this should be automatic.  For now you simply create and name the device, and you get a confirmation dialog (ALPHA issue will be resolved and is a work around).
 
-The device itself
+## The device itself
 
 ![Device and States](https://user-images.githubusercontent.com/12731595/79686389-e54c0c80-8237-11ea-9515-c6be14f2b2bc.png)
 
