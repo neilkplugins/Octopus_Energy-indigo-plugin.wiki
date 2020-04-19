@@ -1,8 +1,6 @@
 # **Welcome to the Octopus_Energy-indigo-plugin wiki!**
 
-The plugin is extremely simple. 
-
-## The plugin configuration is
+## The Plugin Configuration dialogue
 
 ![Plugin Config DIalog](https://user-images.githubusercontent.com/12731595/79686142-0875bc80-8236-11ea-8e39-e0aeeb0bb0aa.png)
 
