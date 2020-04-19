@@ -20,7 +20,7 @@ The main device UI State shows the current kWh rate, with the Postcode that it a
 
 ## Plugin uses UTC not British Summer Time internally 
 
-It should be noted the notion of a "day" in this plugin is always based on UTC, not British Summer Time (BST). It only impacts the "average" and the "max" and "min" will be based on the current UTC 24 hour day, not the BST one. The current rate is always the current rate.  This just makes the logic and state mappings so much easier to manage and the downside is negligible as those states are really only used as comparators in the graphing, and will be consistently calculates across the Daylight Savings boundaries.  I won't admit how much time I wasted before realising it was pointless !
+It should be noted the notion of a "day" in this plugin is always based on UTC, not British Summer Time (BST). It only impacts the "average" and the "max" and "min" will be based on the current UTC 24 hour day, not the BST one. The current rate is always the current rate.  This just makes the logic and state mappings so much easier to manage and the downside is negligible as those states are really only used as comparators in the graphing, and will be consistently calculated across the Daylight Savings changes.  I won't admit how much time I wasted before realising it was pointless !
 
 ### The device has the following states
 
