@@ -1,1 +1,49 @@
-Welcome to the Octopus_Energy-indigo-plugin wiki!
+# **Welcome to the Octopus_Energy-indigo-plugin wiki!**
+
+## The Plugin Configuration dialogue
+
+![Plugin Config DIalog](https://user-images.githubusercontent.com/12731595/79686142-0875bc80-8236-11ea-8e39-e0aeeb0bb0aa.png)
+
+And all you need to supply is your Postcode, with or without spaces.  The Postcode is used to retrieve your grid supply point(GSP).  I don't validate the postcode, but the dialog won't save unless it can retrieve an associated GSP.  This will then be used when you create a device.  You do not need an Octopus Energy Account, or to have switched to them to use the basic functionality.  You will be able to track the rates, should you make the switch.
+
+At present the checkbox for the API Key does work, and will ask for your Octopus account email and API key which can be found on the Account Page when you create an Octopus Energy Account.  The plugin at present does not do anything with it, it is for future use when I am able to switch.
+
+## Creating an Octopus Energy Device
+
+At present you need to manually create a device (ALPHA releases), this will be updated as only a single device should ever be required (you would need a big house to be in two different post codes and supply areas), and this should be automatic.  For now you simply create and name the device, and you get a confirmation dialog (ALPHA issue will be resolved and is a work around).
+
+## The device itself
+
+![Device and States](https://user-images.githubusercontent.com/12731595/79686389-e54c0c80-8237-11ea-9515-c6be14f2b2bc.png)
+
+The main device UI State shows the current kWh rate, with the Postcode that it applies to.  (The eagle eyed will realise I do not live at 10 Downing Street, but it is good to know what the PM could be paying for Energy).
+
+### The device has the following states
+
+_Current_Electricity_Rate_
+
+The rate applicable to the current 30 minute charging period
+
+_Daily_Average_Rate_
+
+The mean of the 48 rates across the current 24 hour period
+
+_Daily_Max_Rate_
+
+The maximum rate in the current 24 hour period
+
+_Daily_Min_Rate_
+
+The minimum rate in the current 24 hour period
+
+_Daily_Standing_Charge_
+
+The daily charge that you pay for the electricity supply (this can be higher than some other suppliers)
+
+## Creating Triggers
+
+![Create kWh trigger](https://user-images.githubusercontent.com/12731595/79686646-e2521b80-8239-11ea-99e6-b3c6fbdd7a6b.png)
+
+You can create triggers using the standard Indigo features for any of the device states.
+
+
