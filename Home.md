@@ -16,7 +16,11 @@ At present you need to manually create a device (ALPHA releases), this will be u
 
 ![Device and States](https://user-images.githubusercontent.com/12731595/79686389-e54c0c80-8237-11ea-9515-c6be14f2b2bc.png)
 
-The main device UI State shows the current kWh rate, with the Postcode that it applies to.  (The eagle eyed will realise I do not live at 10 Downing Street, but it is good to know what the PM could be paying for Energy).  It should be noted the notion of a "day" in this plugin is always based on UTC, not British Summer Time (BST), it should only impact the "average" and arguably the max and min could vary but the impact should be minimal as the current rate is always the current rate.  This just makes the logic and state mappings so much easier to manage and the downside is negligible.
+The main device UI State shows the current kWh rate, with the Postcode that it applies to.  (The eagle eyed will realise I do not live at 10 Downing Street, but it is good to know what the PM could be paying for Energy).
+
+## Plugin uses UTC not British Summer Time internally 
+
+It should be noted the notion of a "day" in this plugin is always based on UTC, not British Summer Time (BST). It only impacts the "average" and the "max" and "min" will be based on the current UTC 24 hour day, not the BST one. The current rate is always the current rate.  This just makes the logic and state mappings so much easier to manage and the downside is negligible as those states are really only used as comparators in the graphing, and will be consistently calculates across the Daylight Savings boundaries.  I won't admit how much time I wasted before realising it was pointless !
 
 ### The device has the following states
 
