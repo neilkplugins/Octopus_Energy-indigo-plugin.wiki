@@ -10,7 +10,7 @@ At present the checkbox for the API Key does work, and will ask for your Octopus
 
 ## Creating an Octopus Energy Device
 
-At present you need to manually create a device (ALPHA releases), this will be updated as only a single device should ever be required (you would need a big house to be in two different post codes and supply areas), and this should be automatic.  For now you simply create and name the device, and you get a confirmation dialog (ALPHA issue will be resolved and is a work around).
+At present you need to manually create a device (ALPHA releases), this will be updated as only a single device should ever be required (you would need a big house to be in two different post codes and supply areas), and this should be automatic.  For now you simply create and name the device, and you get a confirmation dialog that doesn't actually do anything (ALPHA issue will be resolved and is a work around).
 
 ## The device itself
 
@@ -43,6 +43,14 @@ The minimum rate in the current 24 hour period
 _Daily_Standing_Charge_
 
 The daily charge that you pay for the electricity supply (this can be higher than some other suppliers)
+
+_Current_From_Period_
+
+Is used to show which of the 48 periods of 30 minutes you are in, useful for logging but also used to check if an update is actually required
+
+_UTC_Today_
+
+The UTC current day, also used to check if the daily stats need to be updated.  It currently forces and update at 18:00Z due to the timing of the rate updates from the API.  (The wholesale rates get published in CET late afternoon, the API returns using UTC and we are currently on BST and this creates a potential mismatch)
 
 ## Creating Triggers
 
