@@ -4,13 +4,15 @@
 
 ![Plugin Config DIalog](https://user-images.githubusercontent.com/12731595/79686142-0875bc80-8236-11ea-8e39-e0aeeb0bb0aa.png)
 
+Note: This image needs to be updated, the postcode is now a device configuration, not a plugin configuration
+
 And all you need to supply is your Postcode, with or without spaces.  The Postcode is used to retrieve your grid supply point(GSP).  I don't validate the postcode, but the dialog won't save unless it can retrieve an associated GSP.  This will then be used when you create a device.  You do not need an Octopus Energy Account, or to have switched to them to use the basic functionality.  You will be able to track the rates, should you make the switch.
 
 At present the checkbox for the API Key does work, and will ask for your Octopus account email and API key which can be found on the Account Page when you create an Octopus Energy Account.  The plugin at present does not do anything with it, it is for future use when I am able to switch.
 
 ## Creating an Octopus Energy Device
 
-At present you need to manually create a device (ALPHA releases), this will be updated as only a single device should ever be required (you would need a big house to be in two different post codes and supply areas), and this should be automatic.  For now you simply create and name the device, and you get a confirmation dialog that doesn't actually do anything (ALPHA issue will be resolved and is a work around).
+And all you need to supply is your Postcode, with or without spaces.  The Postcode is used to retrieve your grid supply point(GSP).  I don't validate the postcode, but the dialog won't save unless it can retrieve an associated GSP.  This will then be used when you create a device, and you can have multiple devices with multiple postcodes (you may not have a house that is in two supply areas, but maybe you want to trigger for a second home).
 
 ## The device itself
 
