@@ -1,14 +1,14 @@
 # **Welcome to the Octopus_Energy-indigo-plugin wiki!**
 
-## The Plugin Configuration dialogue
+## The Plugin Configuration Dialog
 
-![Plugin Config DIalog](https://user-images.githubusercontent.com/12731595/79686142-0875bc80-8236-11ea-8e39-e0aeeb0bb0aa.png)
+![Octopus Plugin Config Dialog](https://user-images.githubusercontent.com/12731595/80409866-80d91f00-88c1-11ea-9687-03afdf6c418c.png)
 
-Note: This image needs to be updated, the postcode is now a device configuration, not a plugin configuration
+The plugin configuration can be largely left at defaults, the current cap of 35p per kWh is set as the default.  The Polling frequency can be reduced if it is critical that the device updates as close as possible to the change in rate (00m and 30m every hour), at the default the longest possible delay is one minute.  Lower values will have a minimal impact as the rates are only queried with an external call if an update is required.  The timeout should also not be required, and Debugging will add additional debug logging.
 
-And all you need to supply is your Postcode, with or without spaces.  The Postcode is used to retrieve your grid supply point(GSP).  I don't validate the postcode, but the dialog won't save unless it can retrieve an associated GSP.  This will then be used when you create a device.  You do not need an Octopus Energy Account, or to have switched to them to use the basic functionality.  You will be able to track the rates, should you make the switch.
+ The Postcode is used to retrieve your grid supply point(GSP).  I don't validate the postcode, but the dialog won't save unless it can retrieve an associated GSP.  This will then be used when you create a device.  You do not need an Octopus Energy Account, or to have switched to them to use the basic functionality.  You will be able to track the rates, should you make the switch.
 
-At present the checkbox for the API Key does work, and will ask for your Octopus account email and API key which can be found on the Account Page when you create an Octopus Energy Account.  The plugin at present does not do anything with it, it is for future use when I am able to switch.
+At present the checkbox for the API Key is not implemented, and will ask for your Octopus account email and API key which can be found on the Account Page when you create an Octopus Energy Account.  The plugin at present does not do anything with it, it is for future use when I am able to switch.
 
 ## Creating an Octopus Energy Device
 
