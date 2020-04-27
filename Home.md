@@ -15,7 +15,7 @@ And all you need to supply is your Postcode, with or without spaces.  The Postco
 
 ## The device itself
 
-![Device and States](https://user-images.githubusercontent.com/12731595/79686389-e54c0c80-8237-11ea-9515-c6be14f2b2bc.png)
+![Device Detail](https://user-images.githubusercontent.com/12731595/80410610-c6e2b280-88c2-11ea-8534-6fa688b25123.png)
 
 The main device UI State shows the current kWh rate, with the Postcode that it applies to.  (The eagle eyed will realise I do not live at 10 Downing Street, but it is good to know what the PM could be paying for Energy).
 
