@@ -2,16 +2,19 @@
 
 ## The Plugin Configuration Dialog
 
-![Octopus Plugin Config Dialog](https://user-images.githubusercontent.com/12731595/80409866-80d91f00-88c1-11ea-9687-03afdf6c418c.png)
+![Plugin Configuration](https://user-images.githubusercontent.com/12731595/80535958-84d87000-8999-11ea-9f2c-6c26b1259e15.png)
 
-The plugin configuration can be largely left at defaults, the current cap of 35p per kWh is set as the default.  The Polling frequency can be reduced if it is critical that the device updates as close as possible to the change in rate (00m and 30m every hour), at the default the longest possible delay is one minute.  Lower values will have a minimal impact as the rates are only queried with an external call if an update is required.  The timeout should also not be required, and Debugging will add additional debug logging.
+If you wish to create daily CSV files, then enter the path to store them here.  Files will be created with the current date, device name and "Rate" for rate devices.  Future versions will create "Gas" and "Consumption" files. Each device is configurable to create a CSV in the device config.
+The current cap of 35p per kWh is set as the default, and could be updated by Octopus at some point.  The Polling frequency can be reduced if it is critical that the device updates as close as possible to the change in rate (00m and 30m every hour), at the default the longest possible delay is one minute.  Lower values will have a minimal impact as the rates are only queried with an external call if an update is required.  The timeout should also not be required, and Debugging will add additional debug logging.
 
 
-At present the checkbox for the API Key is not implemented, and will ask for your Octopus account email and API key which can be found on the Account Page when you create an Octopus Energy Account.  The plugin at present does not do anything with it, it is for future use when I am able to switch.
+At present the checkbox for the API Key is not implemented, and will ask for your Octopus account email and API key which can be found on the Account Page when you create an Octopus Energy Account.  
 
 ## Creating an Octopus Energy Device
 
 And all you need to supply is your Postcode, with or without spaces.  The Postcode is used to retrieve your grid supply point(GSP).  I don't validate the postcode, but the dialog won't save unless it can retrieve an associated GSP.  This will then be used when you create a device, and you can have multiple devices with multiple postcodes (you may not have a house that is in two supply areas, but maybe you want to trigger for a second home).
+
+You also have a check box to enable creation of a daily csv file per device, which will be saved to the path defined in the plugin config.
 
 ## The device itself
 
