@@ -1,10 +1,12 @@
-# **Welcome to the Octopus_Energy-indigo-plugin wiki!**
+# **Welcome to the Octopus Energy Indigo Plugin wiki!**
 
 ## The Plugin Configuration Dialog
 
 ![Plugin Configuration](https://user-images.githubusercontent.com/12731595/80535958-84d87000-8999-11ea-9f2c-6c26b1259e15.png)
 
-If you wish to create daily CSV files, then enter the path to store them here.  Files will be created with the current date, device name and "Rate" for rate devices.  Future versions will create "Gas" and "Consumption" files. Each device is configurable to create a CSV in the device config.
+If you wish to create daily CSV files, then enter the path to store them here.
+
+Files will be created with the current date, device name and "Rate" for rate devices.  Future versions will create "Gas" and "Consumption" files. Each device is configurable to create a CSV in the device config.
 The current cap of 35p per kWh is set as the default, and could be updated by Octopus at some point.  The Polling frequency can be reduced if it is critical that the device updates as close as possible to the change in rate (00m and 30m every hour), at the default the longest possible delay is one minute.  Lower values will have a minimal impact as the rates are only queried with an external call if an update is required.  The timeout should also not be required, and Debugging will add additional debug logging.
 
 
