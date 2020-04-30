@@ -36,15 +36,15 @@ The rate applicable to the current 30 minute charging period
 
 _Daily_Average_Rate_
 
-The mean of the 48 rates across the current 24 hour period
+The mean of the 48 rates across the current 24 hour period (based on UTC time)
 
 _Daily_Max_Rate_
 
-The maximum rate in the current 24 hour period
+The maximum rate in the current 24 hour period (based on UTC time)
 
 _Daily_Min_Rate_
 
-The minimum rate in the current 24 hour period
+The minimum rate in the current 24 hour period (based on UTC time)
 
 _Daily_Standing_Charge_
 
@@ -56,7 +56,7 @@ Is used to show which of the 48 periods of 30 minutes you are in, useful for log
 
 _UTC_Today_
 
-The UTC current day, also used to check if the daily stats need to be updated.  It currently forces and update at 18:00Z due to the timing of the rate updates from the API.  (The wholesale rates get published in CET late afternoon, the API returns using UTC and we are currently on BST and this creates a potential mismatch)
+The UTC current day, also used to check if the daily stats need to be updated.  It currently forces and update at 18:00Z due to the timing of the rate updates from the API.  (The wholesale rates get published in CET late afternoon, the API returns using UTC and we are currently on BST and this creates a potential mismatch).  The max, min and average for the UTC day may/will change after the 18:00 refresh due to the mismatch between the wholesale rates being published in CET and the API returning UTC (and the 30 mins periods being defined in UTC).
 
 ## Creating Triggers
 
