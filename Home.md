@@ -6,7 +6,7 @@
 
 ### CSV File Creation
 
-If you wish to create daily CSV files, then enter the path to store them here. (From version 0.1.3) If a device has the "create CSV files" option checked and the path has not been set at the Plugin Configuration then it will automatically default to and create a sub folder in the Indigo Plugin Preferences folder ("com.barn.indigoplugin.OctopusEnergy") and the plugin config will be updated.
+If you wish to create daily CSV files, then enter the path to store them here. (From version 0.1.3) If a device has the "create CSV files" option checked and the path has not been set at the Plugin Configuration then it will automatically default to and create a sub folder in the Indigo Plugin Preferences folder ("com.barn.indigoplugin.OctopusEnergy") and the plugin config will be updated automatically.
 
 The CSV will include the "From Time" for the 30 mins that the rate is valid, then the rate including VAT
 
