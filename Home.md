@@ -2,9 +2,7 @@
 
 ## The Plugin Configuration Dialog
 
-![Plugin Configuration](https://user-images.githubusercontent.com/12731595/80535958-84d87000-8999-11ea-9f2c-6c26b1259e15.png)
-
-### CSV File Creation
+![Config Dialog](https://user-images.githubusercontent.com/12731595/81107495-34b85b00-8f0f-11ea-9db8-11cc71f709e6.png)
 
 If you wish to create daily CSV files, then enter the path to store them here. _(From version 0.1.3)_ If a device has the "create CSV files" option checked and the path has not been set at the Plugin Configuration then it will automatically default to and create a sub folder in the Indigo Plugin Preferences folder ("com.barn.indigoplugin.OctopusEnergy") and the plugin config will be updated automatically.
 
