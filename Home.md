@@ -66,7 +66,8 @@ The UTC current day, also used to check if the daily stats need to be updated.  
 
 ## Creating Triggers
 
-![Create kWh trigger](https://user-images.githubusercontent.com/12731595/79686646-e2521b80-8239-11ea-99e6-b3c6fbdd7a6b.png)
+![Create Trigger Dialogue](https://user-images.githubusercontent.com/12731595/81107872-be682880-8f0f-11ea-9716-0022b18ba514.png)
+
 
 You can create triggers using the standard Indigo features for any of the device states.
 
