@@ -30,9 +30,8 @@ You also have a check box to enable creation of a daily csv file per device, whi
 
 The main device UI State shows the current kWh rate, with the Postcode that it applies to.  (The eagle eyed will realise I do not live at 10 Downing Street, but it is good to know what the PM could be paying for Energy).
 
-## Plugin uses UTC not British Summer Time internally 
+The plugin reports the min, max and average rates for the current day, and should respect British Summer Time (BST) if daylight savings applies. (Note this has not been tested through a change in Daylight Savings)
 
-It should be noted the notion of a "day" in this plugin is always based on UTC, not British Summer Time (BST). It only impacts the "average" and the "max" and "min" will be based on the current UTC 24 hour day, not the BST one. The current rate is always the current rate.  This just makes the logic and state mappings so much easier to manage and the downside is negligible as those states are really only used as comparators in the graphing, and will be consistently calculated across the Daylight Savings changes.  I won't admit how much time I wasted before realising it was pointless !
 
 ### The device has the following states
 
@@ -42,15 +41,15 @@ The rate applicable to the current 30 minute charging period
 
 _Daily_Average_Rate_
 
-The mean of the 48 rates across the current 24 hour period (based on UTC time)
+The mean of the 48 rates across the current 24 hour period 
 
 _Daily_Max_Rate_
 
-The maximum rate in the current 24 hour period (based on UTC time)
+The maximum rate in the current 24 hour period
 
 _Daily_Min_Rate_
 
-The minimum rate in the current 24 hour period (based on UTC time)
+The minimum rate in the current 24 hour period
 
 _Daily_Standing_Charge_
 
@@ -60,9 +59,9 @@ _Current_From_Period_
 
 Is used to show which of the 48 periods of 30 minutes you are in, useful for logging but also used to check if an update is actually required
 
-_UTC_Today_
+_API_Today_
 
-The UTC current day, also used to check if the daily stats need to be updated.  It currently forces and update at 18:00Z due to the timing of the rate updates from the API.  (The wholesale rates get published in CET late afternoon, the API returns using UTC and we are currently on BST and this creates a potential mismatch).  The max, min and average for the UTC day may/will change after the 18:00 refresh due to the mismatch between the wholesale rates being published in CET and the API returning UTC (and the 30 mins periods being defined in UTC).
+This state is used to check if the daily stats need to be updated.  It currently forces and update at 17:00Z due to the timing of the rate updates from the API.  (The wholesale rates get published in CET late afternoon, the API returns using UTC).  The max, min and average for the day may/will change after the 17:00Z refresh due to the mismatch between the wholesale rates being published in CET for the full 24 hour period of either GMT or BST if daylight savings applies.
 
 ## Creating Triggers
 
