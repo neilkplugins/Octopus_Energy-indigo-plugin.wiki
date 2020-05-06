@@ -1,8 +1,12 @@
 # **Welcome to the Octopus Energy Indigo Plugin wiki!**
 
+## Note: Some states (yesterday) not yet in the plugin store version, new version before this weekend but pre-release versions will support all states
+
 ## The Plugin Configuration Dialog
 
 ![Config Dialog](https://user-images.githubusercontent.com/12731595/81107495-34b85b00-8f0f-11ea-9db8-11cc71f709e6.png)
+
+### CSV File Creation
 
 If you wish to create daily CSV files, then enter the path to store them here. _(From version 0.1.3)_ If a device has the "create CSV files" option checked and the path has not been set at the Plugin Configuration then it will automatically default to and create a sub folder in the Indigo Plugin Preferences folder ("com.barn.indigoplugin.OctopusEnergy") and the plugin config will be updated automatically.
 
@@ -20,6 +24,8 @@ At present the checkbox for the API Key is not implemented, and will ask for you
 
 ## Creating an Octopus Energy Device - Electricity Tariff
 
+![Energy Tariff Device Config](https://user-images.githubusercontent.com/12731595/81171465-57408780-8f94-11ea-97f8-d4fdfb5e3153.png)
+
 And all you need to supply is your Postcode, with or without spaces.  The Postcode is used to retrieve your grid supply point(GSP).  I don't validate the postcode, but the dialog won't save unless it can retrieve an associated GSP.  This will then be used when you create a device, and you can have multiple devices with multiple postcodes (you may not have a house that is in two supply areas, but maybe you want to trigger for a second home).
 
 You also have a check box to enable creation of a daily csv file per device, which will be saved to the path defined in the plugin config.
@@ -29,7 +35,7 @@ You also have a check box to enable creation of a daily csv file per device, whi
 ![Device Details](https://user-images.githubusercontent.com/12731595/81170915-68d55f80-8f93-11ea-9ae7-f12fa7415c97.png)
 
 
-The main device UI State shows the current kWh rate, with the Postcode that it applies to.  (The eagle eyed will realise I do not live at 10 Downing Street, but it is good to know what the PM could be paying for Energy).
+The main device UI State shows the current kWh rate, with the Postcode that it applies to.  (The eagle eyed will realise I do not live at Lands End or John O'Groats, but it is good to know what the I could be paying for Energy).
 
 The plugin reports the min, max and average rates for the current day, and should respect British Summer Time (BST) if daylight savings applies. (Note this has not been tested through a change in Daylight Savings)
 
@@ -40,9 +46,9 @@ _Current_Electricity_Rate_
 
 The rate applicable to the current 30 minute charging period
 
-_Daily_Average_Rate_
+_Daily_Average_Rate_ and _Yesterday_Average_Rate_
 
-The mean of the 48 rates across the current 24 hour period 
+The mean of the 48 rates across the current (and previous) 24 hour period  
 
 _Daily_Max_Rate_ and _Yesterday_Max_Rate_
 
