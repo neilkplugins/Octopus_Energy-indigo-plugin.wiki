@@ -1,6 +1,6 @@
 # **Welcome to the Octopus Energy Indigo Plugin wiki!**
 
-## Note: Some states (yesterday) not yet in the plugin store version, new version before this weekend but pre-release versions will support all states
+## Note: Some states (yesterday) not yet in the plugin store version, new version this weekend but pre-release versions will support all states
 
 ## The Plugin Configuration Dialog
 
