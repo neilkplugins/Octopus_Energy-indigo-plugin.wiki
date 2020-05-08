@@ -66,9 +66,9 @@ _Current_From_Period_
 
 Is used to show which of the 48 periods of 30 minutes you are in, useful for logging but also used to check if an update is actually required
 
-_API_Today_
+_API_Today_ and _API_Afternoon_Refresh_
 
-This state is used to check if the daily stats need to be updated.  It currently forces and update at 17:00Z due to the timing of the rate updates from the API.  (The wholesale rates get published in CET late afternoon, the API returns using UTC).  The max, min and average for the day may/will change after the 17:00Z refresh due to the mismatch between the wholesale rates being published in CET for the full 24 hour period of either GMT or BST if daylight savings applies.  If you want to log/graph those figures then do so after 18:00 UK time and you will get consistent results.
+This state is used to check if the daily stats need to be updated.  The Afternoon refresh currently forces an update at 17:00Z due to the timing of the rate updates from the API, and this state is used to track if the update has happened.  (The wholesale rates get published in CET late afternoon, the API returns using UTC).  The max, min and average for the day may/will change after the 17:00Z refresh due to the mismatch between the wholesale rates being published in CET for the full 24 hour period of either GMT or BST if daylight savings applies.  If you want to log/graph those figures then do so after 18:00 UK time and you will get consistent results.
 
 ## Creating Triggers
 
@@ -76,5 +76,16 @@ This state is used to check if the daily stats need to be updated.  It currently
 
 
 You can create triggers using the standard Indigo features for any of the device states.
+
+## Actions
+
+![Action config](https://user-images.githubusercontent.com/12731595/81452889-01303780-9180-11ea-9e6f-c873fdb66473.png)
+
+Will create a CSV file named as follows containing the period and applicable rates
+
+2020-05-08-_device_name_-Today-Rates.csv for todays rates and
+2020-05-08-_device_name_-Action-Yesterday-Rates.csv
+
+Either in the directory specified in the plugin config, or in the /Indigo 7.x/preferences/plugin/com.barn.indigoplugin.OctopusEnergy directory that it will create automatically if it does not exist.
 
 
