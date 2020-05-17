@@ -1,6 +1,5 @@
 # **Welcome to the Octopus Energy Indigo Plugin wiki!**
 
-## Note: Some states (yesterday) not yet in the plugin store version, new version this weekend but pre-release versions will support all states
 
 ## The Plugin Configuration Dialog
 
@@ -37,7 +36,7 @@ You also have a check box to enable creation of a daily csv file per device, whi
 
 The main device UI State shows the current kWh rate, with the Postcode that it applies to.  (The eagle eyed will realise I do not live at Lands End or John O'Groats, but it is good to know what the I could be paying for Energy).
 
-The plugin reports the min, max and average rates for the current day, and should respect British Summer Time (BST) if daylight savings applies. (Note this has not been tested through a change in Daylight Savings, and it is possible some inconsistencies may happen in the autumn)
+The plugin reports the min, max and average rates for the current day, and should respect British Summer Time (BST) if daylight savings applies. (Note this has not been tested through a change in Daylight Savings, and it is possible some inconsistencies may happen in the autumn but further investigation will happen in a future version that addresses consumption as the API has some inconsistencies in this regard that I now have documentation on)
 
 
 ### The device has the following states
@@ -88,4 +87,13 @@ Will create a CSV file named as follows containing the period and applicable rat
 
 Either in the directory specified in the plugin config, or in the /Indigo 7.x/preferences/plugin/com.barn.indigoplugin.OctopusEnergy directory that it will create automatically if it does not exist.
 
+## Plugin Menu Items (from the Plugin pull down)
+
+![Menu Items List](https://user-images.githubusercontent.com/12731595/82142875-8f1eb900-9837-11ea-8e6d-ff481d828877.png)
+
+_Write All Rate Information to the Event Log for All Devices_ dumps a copy of the stored half hourly rates for all devices to the event log for today and yesterday.  
+
+_Write All Device Information to the Debug Log for All Devices (debug needs to be enabled)_ writes all device information to the debugLog (so plugin debugging needs to be enabled), should only be necessary to help diagnose issues
+
+_Force and API refresh for all devices at next update cycle_ will make a fresh call to the Octopus API during the next refresh cycle (by default within the next 30s) which may be useful if API errors have resulted in an inconsistent device state.  Should not be required but if the failure mode was not caught, or if the API has been having issues it will also test connectivity.
 
