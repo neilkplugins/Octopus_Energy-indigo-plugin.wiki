@@ -84,7 +84,7 @@ These two states provide the cost and time for the lowest cost period in the com
 
 _lowest_1h_cost  & lowest_1h_time_ (And similar states for 2/3/4 hours)
 
-This is similar to the lowest 30m rate, but it calculates the best start time to run a load  if that load runs for longer than 30 minutes, it essentially calculates the cheapest slot during the day, and gives you the average rate for that slot.
+This is similar to the lowest 30m rate, but it calculates the best start time to run a load  if that load runs for longer than 30 minutes, it essentially calculates the cheapest slot during the day to run an appliance that takes a certain time to run, and gives you the average rate for that slot.
 
 ## Creating Triggers
 
