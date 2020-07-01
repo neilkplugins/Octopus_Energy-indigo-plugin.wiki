@@ -3,7 +3,7 @@
 
 ## The Plugin Configuration Dialog
 
-![Config Dialog](https://user-images.githubusercontent.com/12731595/86282312-e5bd3800-bbd6-11ea-82d3-a08cdb1c033f.png)
+![Config Dialog](https://user-images.githubusercontent.com/12731595/81107495-34b85b00-8f0f-11ea-9db8-11cc71f709e6.png)
 
 ### CSV File Creation
 
@@ -23,7 +23,7 @@ At present the checkbox for the API Key is not implemented, and will ask for you
 
 ## Creating an Octopus Energy Device - Electricity Tariff
 
-![Energy Tariff Device Config](https://user-images.githubusercontent.com/12731595/81171465-57408780-8f94-11ea-97f8-d4fdfb5e3153.png)
+![Energy Tariff Device Config](https://user-images.githubusercontent.com/12731595/86282312-e5bd3800-bbd6-11ea-82d3-a08cdb1c033f.png)
 
 And all you need to supply is your Postcode, with or without spaces.  The Postcode is used to retrieve your grid supply point(GSP).  I don't validate the postcode, but the dialog won't save unless it can retrieve an associated GSP.  This will then be used when you create a device, and you can have multiple devices with multiple postcodes (you may not have a house that is in two supply areas, but maybe you want to trigger for a second home).
 
