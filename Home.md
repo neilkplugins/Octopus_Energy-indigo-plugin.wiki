@@ -34,7 +34,11 @@ The option "Publish to MatPlotLib Plugin CSV folder as agile_today.csv" will aut
 
 
 
-## The device itself
+## Creating Devices
+
+The plugin uses two device types, the first that shows the current days rates, and the second that retrieves actual consumption from the Octopus API for either Gas and Electricity.  The plugin also stores the previous days tariff and calculates the actual cost based on the consumption you used (this is done by the plugin and not part of Octopus' API).
+
+### Octopus Energy Electricity rates device
 
 ![Device Details](https://user-images.githubusercontent.com/12731595/81170915-68d55f80-8f93-11ea-9ae7-f12fa7415c97.png)
 
@@ -85,6 +89,29 @@ These two states provide the cost and time for the lowest cost period in the com
 _lowest_1h_cost  & lowest_1h_time_ (And similar states for 2/3/4 hours)
 
 This is similar to the lowest 30m rate, but it calculates the best start time to run a load  if that load runs for longer than 30 minutes, it essentially calculates the cheapest slot during the day to run an appliance that takes a certain time to run, and gives you the average rate for that slot.
+
+### Octopus Energy Historical Consumption or Cost
+
+![Consumption Device Config](https://user-images.githubusercontent.com/12731595/86285029-d4c2f580-bbdb-11ea-982d-8ba8696ecb32.png)
+
+The consumption device does require you to have an Octopus API key, so to use this functionality you need to have completed your switch or already have an active account.
+
+### Octopus Energy API Key & Meter Details
+
+This is available at [https://octopus.energy/dashboard/developer/](https://octopus.energy/dashboard/developer/) as well as the relevant Electricity Meter MPAN, Gas Meter MPRN and the Meter Serial numbers.
+
+### Meter Type
+
+You need to choose between electricity and gas meter consumption data (presuming Octopus also supply your Gas and you have a smart gas meter)
+
+### Calculate Electricity Cost
+
+If you select this checkbox, instead of showing consumption in kWh, for electricity it will apply the tariffs from yesterday to calculate the actual cost. If you do this you may choose to create 2 electricity consumption devices, one with the box ticked to show costs, and one without to show kWh consumption.
+
+### Do you want to log consumption data in a CSV file 
+
+If you check this box, a daily CSV file will be created in the folder you specify in the plugin configuration
+
 
 ## Creating Triggers
 
