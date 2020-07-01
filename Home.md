@@ -78,11 +78,11 @@ _From-00-00 to From-23-30_
 
 This is a series of 48 states that show the rate that will apply during that 30 mins (so From-00-00 covers 00:00 to 00:29:59) etc.  You can display these on a control page, and they are also used to map to the consumption data from the previous day.
 
-_lowest_30m_cost lowest_30m_time_
+_lowest_30m_cost & lowest_30m_time_
 
 These two states provide the cost and time for the lowest cost period in the coming 24 hours (23 if the final hours rate is not published)
 
-_lowest_1h_cost lowest_1h_time_ (And similar states for 2/3/4 hours)
+_lowest_1h_cost  & lowest_1h_time_ (And similar states for 2/3/4 hours)
 
 This is similar to the lowest 30m rate, but it calculates the best start time to run a load  if that load runs for longer than 30 minutes, it essentially calculates the cheapest slot during the day, and gives you the average rate for that slot.
 
