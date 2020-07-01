@@ -3,7 +3,7 @@
 
 ## The Plugin Configuration Dialog
 
-![Config Dialog](https://user-images.githubusercontent.com/12731595/81107495-34b85b00-8f0f-11ea-9db8-11cc71f709e6.png)
+![Config Dialog](https://user-images.githubusercontent.com/12731595/86282312-e5bd3800-bbd6-11ea-82d3-a08cdb1c033f.png)
 
 ### CSV File Creation
 
