@@ -19,22 +19,27 @@ The current cap of 35p per kWh is set as the default, and could be updated by Oc
 The Polling frequency can be reduced if it is critical that the device updates as close as possible to the change in rate (00m and 30m every hour), at the default the longest possible delay is 30 seconds.  Lower values will have a minimal impact as the rates are only queried with an external call if an update is required.  The timeout should also not be required (I have seen one time out error, but will keep monitoring), and Debugging will add additional debug logging.
 
 
-At present the checkbox for the API Key is not implemented, and will ask for your Octopus account email and API key which can be found on the Account Page when you create an Octopus Energy Account.  
 
 ## Creating an Octopus Energy Device - Electricity Tariff
 
 ![Energy Tariff Device Config](https://user-images.githubusercontent.com/12731595/86282312-e5bd3800-bbd6-11ea-82d3-a08cdb1c033f.png)
 
-And all you need to supply is your Postcode, with or without spaces.  The Postcode is used to retrieve your grid supply point(GSP).  I don't validate the postcode, but the dialog won't save unless it can retrieve an associated GSP.  This will then be used when you create a device, and you can have multiple devices with multiple postcodes (you may not have a house that is in two supply areas, but maybe you want to trigger for a second home).
+You need to supply is your Postcode, with or without spaces.  The Postcode is used to retrieve your grid supply point(GSP).  I don't validate the postcode, but the dialog won't save unless it can retrieve an associated GSP.  This will then be used when you create a device, and you can have multiple devices with multiple postcodes (you may not have a house that is in two supply areas, but maybe you want to trigger for a second home).
 
 You also have a check box to enable creation of a daily csv file per device, which will be saved to the path defined in the plugin config.
+
+## Exporting directly to the MatplotLib Plugin to create a daily rates graph
+
+The option "Publish to MatPlotLib Plugin CSV folder as agile_today.csv" will automatically create a file that can be consumed by the Matplotlib plugin in the correct format (the same format used by the CSV engine).  You will also need to enter the path you use for the other CSV files you use with the MatplotLib Plugin, the same folder you use for any CSV generation engines.  If the path is correct then the entry "agile_today" will appear in the data source pull down in the chart configuration.
+
+
 
 ## The device itself
 
 ![Device Details](https://user-images.githubusercontent.com/12731595/81170915-68d55f80-8f93-11ea-9ae7-f12fa7415c97.png)
 
 
-The main device UI State shows the current kWh rate, with the Postcode that it applies to.  (The eagle eyed will realise I do not live at Lands End or John O'Groats, but it is good to know what the I could be paying for Energy).
+The main device UI State shows the current kWh rate, with the Postcode that it applies to.  
 
 The plugin reports the min, max and average rates for the current day, and should respect British Summer Time (BST) if daylight savings applies. (Note this has not been tested through a change in Daylight Savings, and it is possible some inconsistencies may happen in the autumn but further investigation will happen in a future version that addresses consumption as the API has some inconsistencies in this regard that I now have documentation on)
 
@@ -68,6 +73,18 @@ Is used to show which of the 48 periods of 30 minutes you are in, useful for log
 _API_Today_ and _API_Afternoon_Refresh_
 
 This state is used to check if the daily stats need to be updated.  The Afternoon refresh currently forces an update at 17:00Z due to the timing of the rate updates from the API, and this state is used to track if the update has happened.  (The wholesale rates get published in CET late afternoon, the API returns using UTC).  The max, min and average for the day may/will change after the 17:00Z refresh due to the mismatch between the wholesale rates being published in CET for the full 24 hour period of either GMT or BST if daylight savings applies.  If you want to log/graph those figures then do so after 18:00 UK time and you will get consistent results.
+
+_From-00-00 to From-23-30_
+
+This is a series of 48 states that show the rate that will apply during that 30 mins (so From-00-00 covers 00:00 to 00:29:59) etc.  You can display these on a control page, and they are also used to map to the consumption data from the previous day.
+
+_lowest_30m_cost lowest_30m_time_
+
+These two states provide the cost and time for the lowest cost period in the coming 24 hours (23 if the final hours rate is not published)
+
+_lowest_1h_cost lowest_1h_time_ (And similar states for 2/3/4 hours)
+
+This is similar to the lowest 30m rate, but it calculates the best start time to run a load  if that load runs for longer than 30 minutes, it essentially calculates the cheapest slot during the day, and gives you the average rate for that slot.
 
 ## Creating Triggers
 
