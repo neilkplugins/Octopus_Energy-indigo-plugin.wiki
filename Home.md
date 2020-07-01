@@ -139,5 +139,5 @@ _Write All Rate Information to the Event Log for All Devices_ dumps a copy of th
 
 _Write All Device Information to the Debug Log for All Devices (debug needs to be enabled)_ writes all device information to the debugLog (so plugin debugging needs to be enabled), should only be necessary to help diagnose issues
 
-_Force and API refresh for all devices at next update cycle_ will make a fresh call to the Octopus API during the next refresh cycle (by default within the next 30s) which may be useful if API errors have resulted in an inconsistent device state.  Should not be required but if the failure mode was not caught, or if the API has been having issues it will also test connectivity.
+_Force and API refresh for all devices at next update cycle_ will make a fresh call to the Octopus API during the next refresh cycle (by default within the next 30s) which may be useful if API errors have resulted in an inconsistent device state.  Should not be required but if the failure mode was not caught, or if the API has been having issues it will also test connectivity. You can use this option if you find any inconsistency in the rate information, it has been known for example that the new rates are published late and it may be necessary to force a refresh.
 
